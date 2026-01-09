@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>会社情報 - CROSS LAB</title>
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        .company-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+        }
+
+        .company-hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            font-family: var(--font-heading);
+        }
+
+        .company-content {
+            padding: 80px 0;
+        }
+
+        .company-section {
+            margin-bottom: 4rem;
+        }
+
+        .company-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text-dark);
+            border-bottom: 3px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .company-info {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .info-table tr {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .info-table th {
+            padding: 1.5rem 1rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--text-dark);
+            width: 200px;
+            vertical-align: top;
+        }
+
+        .info-table td {
+            padding: 1.5rem 1rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .mission-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+            border-radius: 12px;
+            margin-bottom: 4rem;
+        }
+
+        .mission-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .mission-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            border: none;
+            color: white;
+        }
+
+        .mission-content p {
+            font-size: 1.2rem;
+            line-height: 2;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 768px) {
+            .company-hero h1 {
+                font-size: 2rem;
+            }
+
+            .company-info {
+                padding: 1.5rem;
+            }
+
+            .info-table th,
+            .info-table td {
+                display: block;
+                width: 100%;
+                padding: 1rem 0;
+            }
+
+            .info-table th {
+                border-bottom: none;
+                padding-bottom: 0.5rem;
+            }
+
+            .mission-content h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ナビゲーション -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html" style="text-decoration: none; color: inherit;">
+                        <h1>cross lab</h1>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html#features">特徴</a></li>
+                    <li><a href="index.html#community">コミュニティ</a></li>
+                    <li><a href="access.html">アクセス</a></li>
+                    <li><a href="floor-map.html">フロアマップ</a></li>
+                    <li><a href="company.html">会社情報</a></li>
+                    <li><a href="index.html#contact" class="btn-primary">お問い合わせ</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ヒーローセクション -->
+    <section class="company-hero">
+        <div class="container">
+            <h1>会社情報</h1>
+            <p style="font-size: 1.2rem; opacity: 0.9;">CROSS LABについて</p>
+        </div>
+    </section>
+
+    <!-- 会社情報 -->
+    <section class="company-content">
+        <div class="container">
+            <!-- ミッション -->
+            <div class="mission-section">
+                <div class="mission-content">
+                    <h2>私たちのミッション</h2>
+                    <p>
+                        株式会社CROSS LABは、24時間利用可能なシェアオフィス「cross lab」を運営する会社です。<br>
+                        挑戦する個人やチームが互いに触発し合い、可能性を加速させるコミュニティ。<br>
+                        出会いが創造を呼び、未来を動かすきっかけを生み出す場を提供します。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 会社概要 -->
+            <div class="company-section">
+                <h2>会社概要</h2>
+                <div class="company-info">
+                    <table class="info-table">
+                        <tr>
+                            <th>会社名</th>
+                            <td>株式会社CROSS LAB</td>
+                        </tr>
+                        <tr>
+                            <th>設立</th>
+                            <td>2025年12月</td>
+                        </tr>
+                        <tr>
+                            <th>所在地</th>
+                            <td>〒102-0083<br>東京都千代田区麹町６丁目２−１<br>麹町サイトビル 6F / 7F</td>
+                        </tr>
+                        <tr>
+                            <th>代表者</th>
+                            <td>代表取締役 山野 礼真（Yamano Masachika）</td>
+                        </tr>
+                        <tr>
+                            <th>事業内容</th>
+                            <td>
+                                シェアオフィス運営<br>
+                                学生ラウンジ運営
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>資本金</th>
+                            <td>100万円</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 沿革 -->
+            <div class="company-section">
+                <h2>沿革</h2>
+                <div class="company-info">
+                    <table class="info-table">
+                        <tr>
+                            <th>2025年12月</th>
+                            <td>株式会社CROSS LAB 設立</td>
+                        </tr>
+                        <tr>
+                            <th>2025年</th>
+                            <td>24時間利用可能なシェアオフィス「cross lab」運営開始</td>
+                        </tr>
+                        <tr>
+                            <th>2025年</th>
+                            <td>学生向けラウンジ「cross one」運営開始（学生が無料で利用できるラウンジとしてスタート）</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div class="company-section">
+                <h2>学生ラウンジ「cross one」について</h2>
+                <div class="company-info">
+                    <p style="color: var(--text-light); line-height: 1.8; margin-bottom: 1rem;">
+                        「cross one」は、学生が無料で利用できるラウンジとして運営しているスペースです。<br>
+                        学生同士や社会人との出会いを通じて、新しいチャレンジやキャリアのきっかけを生み出すことを目的としています。
+                    </p>
+                    <p style="color: var(--text-light); line-height: 1.8;">
+                        自習やグループワーク、イベント参加など、学びと交流の場としてご利用いただけます。
+                    </p>
+                </div>
+            </div>
+
+            <!-- お問い合わせ -->
+            <div class="company-section">
+                <h2>お問い合わせ</h2>
+                <div class="company-info">
+                    <p style="color: var(--text-light); line-height: 1.8; margin-bottom: 1rem;">
+                        ご質問やご相談がございましたら、お気軽にお問い合わせください。
+                    </p>
+                    <p style="color: var(--text-dark); font-weight: 600; margin-bottom: 0.5rem;">
+                        Email: info@crosslab.jp
+                    </p>
+                    <p style="color: var(--text-dark); font-weight: 600;">
+                        TEL: 03-XXXX-XXXX（受付時間: 平日 10:00-18:00）
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>cross lab</h3>
+                    <p>24時間利用可能なシェアオフィス</p>
+                </div>
+                <div class="footer-section">
+                    <h4>リンク</h4>
+                    <ul>
+                        <li><a href="index.html#features">特徴</a></li>
+                        <li><a href="index.html#community">コミュニティ</a></li>
+                        <li><a href="access.html">アクセス</a></li>
+                        <li><a href="floor-map.html">フロアマップ</a></li>
+                        <li><a href="company.html">会社情報</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>お問い合わせ</h4>
+                    <p>Email: info@crosslab.jp</p>
+                    <p>Tel: 03-XXXX-XXXX</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CROSS LAB Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
+
