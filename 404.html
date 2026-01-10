@@ -7,7 +7,7 @@
     
     <!-- SEO Meta Tags -->
     <title>cross lab | 24時間利用可能なシェアオフィス</title>
-    <meta name="description" content="cross labは、出会いから価値を生み、アイデアを実現するシェアオフィスです。24時間利用可能なシェアオフィス「cross hub」と学生無料ラウンジ「cross one」を運営しています。挑戦する個人やチームが互いに触発し合い、可能性を加速させるコミュニティ。" />
+    <meta name="description" content="cross labは、出会いから価値を生み、アイデアを実現するシェアオフィスです。24時間利用可能なシェアオフィス「cross hub」と学生無料ラウンジ「cross one」を運営しています。" />
     
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -24,23 +24,30 @@
     <script>
       // GitHub PagesでReact RouterのBrowserRouterを使用する場合のフォールバック
       // 存在しないパスにアクセスした場合、React Routerが処理するようにする
-      var path = window.location.pathname;
-      var search = window.location.search;
-      var hash = window.location.hash;
-      
-      // .html拡張子を削除
-      if (path.endsWith('.html')) {
-        path = path.replace(/\.html$/, '');
-      }
-      
-      // パスを正規化（末尾のスラッシュを削除、ただしルートは除く）
-      if (path !== '/' && path.endsWith('/')) {
-        path = path.slice(0, -1);
-      }
-      
-      if (path !== window.location.pathname) {
-        window.history.replaceState(null, '', path + search + hash);
-      }
+      (function() {
+        var path = window.location.pathname;
+        var search = window.location.search;
+        var hash = window.location.hash;
+        
+        // .html拡張子を削除
+        if (path.endsWith('.html')) {
+          path = path.replace(/\.html$/, '');
+        }
+        
+        // パスを正規化（末尾のスラッシュを削除、ただしルートは除く）
+        if (path !== '/' && path.endsWith('/')) {
+          path = path.slice(0, -1);
+        }
+        
+        // index.htmlを削除
+        if (path.endsWith('/index')) {
+          path = path.replace(/\/index$/, '') || '/';
+        }
+        
+        if (path !== window.location.pathname) {
+          window.history.replaceState(null, '', path + search + hash);
+        }
+      })();
     </script>
   </head>
   <body>
