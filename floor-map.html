@@ -1,248 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>フロアマップ - cross lab</title>
-    <link rel="stylesheet" href="assets/css/styles.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Poppins:wght@500;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/floor-map.css">
-</head>
-<body>
-    <!-- ナビゲーション -->
-    <nav class="navbar">
-        <div class="container">
-            <div class="nav-wrapper">
-                <div class="logo">
-                    <a href="index.html" style="text-decoration: none; color: inherit;">
-                        <h1>cross lab</h1>
-                    </a>
-                </div>
-                <ul class="nav-menu">
-                    <li><a href="index.html#features">特徴</a></li>
-                    <li><a href="index.html#community">コミュニティ</a></li>
-                    <li><a href="access.html">アクセス</a></li>
-                    <li><a href="floor-map.html">フロアマップ</a></li>
-                    <li><a href="company.html">会社情報</a></li>
-                    <li><a href="index.html#contact" class="btn-primary">お問い合わせ</a></li>
-                </ul>
-                <div class="hamburger">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
-            </div>
-        </div>
-    </nav>
-
-    <!-- ヒーローセクション -->
-    <section class="floor-hero">
-        <div class="hero-overlay"></div>
-        <div class="container">
-            <div class="hero-content">
-                <h1 class="hero-title">フロアマップ</h1>
-                <p class="hero-subtitle">麹町サイトビルの各フロアをご紹介</p>
-                <p class="hero-description">クリックして各フロアの詳細をご確認ください</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- フロアマップセクション -->
-    <section class="floor-map-section">
-        <div class="container">
-            <div class="floor-map-container">
-                <!-- 7F -->
-                <div class="floor-item" data-floor="7">
-                    <div class="floor-header">
-                        <span class="floor-number">7F</span>
-                        <h3 class="floor-title">cross hub シェアオフィス</h3>
-                    </div>
-                    <div class="floor-content">
-                        <div class="floor-badge floor-badge--primary">シェアオフィス</div>
-                        <p class="floor-description">自由席・バーチャル対応可能エリア</p>
-                        <ul class="floor-features">
-                            <li>24時間利用可能</li>
-                            <li>自由席エリア</li>
-                            <li>バーチャル会議対応</li>
-                            <li>Wi-Fi完備</li>
-                        </ul>
-                    </div>
-                    <div class="floor-arrow">
-                        <span>詳細を見る</span>
-                    </div>
-                </div>
-
-                <!-- 6F -->
-                <div class="floor-item" data-floor="6">
-                    <div class="floor-header">
-                        <span class="floor-number">6F</span>
-                        <h3 class="floor-title">cross hub シェアオフィス</h3>
-                    </div>
-                    <div class="floor-content">
-                        <div class="floor-badge floor-badge--primary">シェアオフィス</div>
-                        <p class="floor-description">24時間利用可能なシェアオフィススペース</p>
-                        <ul class="floor-features">
-                            <li>24時間利用可能</li>
-                            <li>個室・共有スペース</li>
-                            <li>コワーキングエリア</li>
-                            <li>会議室完備</li>
-                        </ul>
-                    </div>
-                    <div class="floor-arrow">
-                        <span>詳細を見る</span>
-                    </div>
-                </div>
-
-                <!-- 5F -->
-                <div class="floor-item" data-floor="5">
-                    <div class="floor-header">
-                        <span class="floor-number">5F</span>
-                        <h3 class="floor-title">CROSS LAB イベント会場</h3>
-                    </div>
-                    <div class="floor-content">
-                        <div class="floor-badge floor-badge--secondary">イベント会場</div>
-                        <p class="floor-description">セミナー・勉強会・ピッチイベントなどにご利用いただけます</p>
-                        <ul class="floor-features">
-                            <li>多目的イベントスペース</li>
-                            <li>音響設備完備</li>
-                            <li>プロジェクター対応</li>
-                            <li>詳細は後ほど追加予定</li>
-                        </ul>
-                    </div>
-                    <div class="floor-arrow">
-                        <span>詳細を見る</span>
-                    </div>
-                </div>
-
-                <!-- 4F -->
-                <div class="floor-item floor-item--empty" data-floor="4">
-                    <div class="floor-header">
-                        <span class="floor-number">4F</span>
-                        <h3 class="floor-title">記載なし</h3>
-                    </div>
-                    <div class="floor-content">
-                        <p class="floor-description">現在、記載情報はありません</p>
-                    </div>
-                </div>
-
-                <!-- 3F -->
-                <div class="floor-item" data-floor="3">
-                    <div class="floor-header">
-                        <span class="floor-number">3F</span>
-                        <h3 class="floor-title">四谷学生ラウンジ「cross one」</h3>
-                    </div>
-                    <div class="floor-content">
-                        <div class="floor-badge floor-badge--accent">学生ラウンジ</div>
-                        <p class="floor-description">学生が無料で利用できるラウンジスペース</p>
-                        <ul class="floor-features">
-                            <li>学生無料利用</li>
-                            <li>自習スペース</li>
-                            <li>グループワーク対応</li>
-                            <li>交流・イベント開催可能</li>
-                        </ul>
-                    </div>
-                    <div class="floor-arrow">
-                        <span>詳細を見る</span>
-                    </div>
-                </div>
-
-                <!-- 2F -->
-                <div class="floor-item floor-item--external" data-floor="2">
-                    <div class="floor-header">
-                        <span class="floor-number">2F</span>
-                        <h3 class="floor-title">堀歯科医院</h3>
-                    </div>
-                    <div class="floor-content">
-                        <div class="floor-badge floor-badge--external">外部テナント</div>
-                        <p class="floor-description">歯科医師クリニック</p>
-                    </div>
-                </div>
-
-                <!-- 1F -->
-                <div class="floor-item floor-item--external" data-floor="1">
-                    <div class="floor-header">
-                        <span class="floor-number">1F</span>
-                        <h3 class="floor-title">町田商店</h3>
-                    </div>
-                    <div class="floor-content">
-                        <div class="floor-badge floor-badge--external">外部テナント</div>
-                        <p class="floor-description">飲食店</p>
-                    </div>
-                </div>
-
-                <!-- B1F -->
-                <div class="floor-item floor-item--empty" data-floor="b1">
-                    <div class="floor-header">
-                        <span class="floor-number">B1F</span>
-                        <h3 class="floor-title">記載なし</h3>
-                    </div>
-                    <div class="floor-content">
-                        <p class="floor-description">現在、記載情報はありません</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- モーダル -->
-    <div class="floor-modal" id="floorModal">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <button class="modal-close" id="modalClose">&times;</button>
-            <div class="modal-body" id="modalBody">
-                <!-- 動的にコンテンツが挿入されます -->
-            </div>
-        </div>
-    </div>
-
-    <!-- CTAセクション -->
-    <section class="floor-cta">
-        <div class="container">
-            <div class="cta-content">
-                <h2>フロアの見学・ご利用について</h2>
-                <p>cross labの各フロアについて、詳しく知りたい方は無料見学にお申し込みください。</p>
-                <div class="cta-buttons">
-                    <a href="index.html#contact" class="btn btn-large btn-primary">無料見学を申し込む</a>
-                    <a href="access.html" class="btn btn-large btn-secondary">アクセス情報を見る</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- フッター -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h3>cross lab</h3>
-                    <p>24時間利用可能なシェアオフィス</p>
-                </div>
-                <div class="footer-section">
-                    <h4>リンク</h4>
-                    <ul>
-                        <li><a href="index.html#features">特徴</a></li>
-                        <li><a href="index.html#community">コミュニティ</a></li>
-                        <li><a href="access.html">アクセス</a></li>
-                        <li><a href="floor-map.html">フロアマップ</a></li>
-                        <li><a href="company.html">会社情報</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>お問い合わせ</h4>
-                    <p>Email: info@crosslab.jp</p>
-                    <p>Tel: 03-XXXX-XXXX</p>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2024 CROSS LAB Inc. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="assets/js/script.js"></script>
-    <script src="assets/js/floor-map.js"></script>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- SEO Meta Tags -->
+    <title>フロアマップ - cross lab | 24時間利用可能なシェアオフィス</title>
+    <meta name="description" content="cross labのフロアマップ。各フロアの詳細情報をご確認いただけます。" />
+    <meta name="keywords" content="フロアマップ,施設案内,各フロア,麹町サイトビル,CROSS LAB,シェアオフィス" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://crosslab.jp/floor-map" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <!-- Remix Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet" />
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/build/index-DsVK57r0.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/build/index-BUKK7iqT.css">
+  </head>
+  <body>
+    <div id="root"></div>
 </body>
 </html>
-

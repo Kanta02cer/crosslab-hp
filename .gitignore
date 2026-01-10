@@ -22,3 +22,34 @@ npm-debug.log*
 *.tmp
 *.temp
 
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs (only ignore source maps for production)
+*.map
+# But keep the built files in assets/build/ for deployment
+!assets/build/*.css
+!assets/build/*.js
+
+# React build outputs (project-5408430)
+project-5408430/out/
+project-5408430/node_modules/
+project-5408430/.vite/
+project-5408430/dist/
+project-5408430/build/
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

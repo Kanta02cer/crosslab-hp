@@ -1,64 +1,109 @@
-# cross lab - ランディングページ
+# cross lab - ウェブサイト
 
-株式会社CROSS LABが運営する24時間利用可能なシェアオフィス「cross lab」のランディングページです。
+株式会社CROSS LABが運営する24時間利用可能なシェアオフィス「cross lab」のウェブサイトです。
 
 ## 📁 プロジェクト構造
 
 ```
 crosslab-hp/
-├── index.html          # メインランディングページ
-├── access.html         # アクセス情報ページ
-├── company.html        # 会社情報ページ
+├── index.html          # メインランディングページ（Reactアプリエントリーポイント）
+├── access.html         # アクセス情報ページ（Reactアプリエントリーポイント）
+├── company.html        # 会社情報ページ（Reactアプリエントリーポイント）
+├── floor-map.html      # フロアマップページ（Reactアプリエントリーポイント）
 ├── assets/
-│   ├── css/
-│   │   └── styles.css  # メインスタイルシート
-│   ├── js/
-│   │   └── script.js   # JavaScriptファイル
+│   ├── build/          # ビルドされたReactアプリのアセット（CSS、JS）
+│   ├── css/            # 既存のCSSファイル（legacy）
+│   ├── js/             # 既存のJavaScriptファイル（legacy）
 │   └── images/         # 画像ファイル用フォルダ
+├── project-5408430/    # Reactアプリのソースコード
+│   ├── src/            # ソースコード
+│   ├── out/            # ビルド出力（開発用）
+│   └── package.json    # 依存関係
 └── README.md           # このファイル
 ```
 
 ## 🚀 使い方
 
+### 本番環境（静的ファイルとして）
+
 1. `index.html`をブラウザで開いて表示を確認
-2. 画像を追加する場合は`assets/images/`フォルダに配置
-3. スタイルを変更する場合は`assets/css/styles.css`を編集
-4. JavaScriptを変更する場合は`assets/js/script.js`を編集
+2. 各HTMLファイル（`access.html`、`company.html`、`floor-map.html`）は、同じReactアプリをロードします
+3. React Routerがクライアントサイドでルーティングを処理します
+
+### 開発環境（Reactアプリとして）
+
+1. `project-5408430`ディレクトリに移動
+2. 依存関係をインストール（初回のみ）
+   ```bash
+   cd project-5408430
+   npm install
+   ```
+3. 開発サーバーを起動
+   ```bash
+   npm run dev
+   ```
+4. ブラウザで `http://localhost:3000` にアクセス
+
+### ビルド（本番用）
+
+1. `project-5408430`ディレクトリでビルド実行
+   ```bash
+   cd project-5408430
+   npm run build
+   ```
+2. ビルドされたファイルをルートディレクトリにコピー
+   ```bash
+   cp -r project-5408430/out/assets/* ../assets/build/
+   ```
 
 ## 🎨 デザイン特徴
 
-- モダンなグラデーションデザイン
-- レスポンシブ対応（スマートフォン・タブレット・PC）
-- カスタムアイコンデザイン（絵文字不使用）
-- スムーススクロールとアニメーション効果
+- モダンで洗練されたデザイン（Tailwind CSS使用）
+- レスポンシブ対応（スマートフォン、タブレット、PC）
+- アニメーション効果
+- React + TypeScript + Viteを使用したモダンな開発環境
 
 ## 📝 ページ構成
 
-### index.html
+### index.html（トップページ）
 - ヒーローセクション
-- 特徴セクション
-- 利用用途セクション
+- 特徴セクション（cross hub / cross one）
+- 施設紹介
 - コミュニティセクション
-- 利用者の声セクション
+- 会社概要セクション
 - お問い合わせフォーム
+- フッター
 
-### access.html
+### access.html（アクセスページ）
 - 所在地情報
-- 交通アクセス
+- 交通アクセス（電車、車、バス）
 - 地図エリア
 - 営業時間・お問い合わせ
 
-### company.html
+### company.html（会社情報ページ）
+- ミッション
 - 会社概要
 - 沿革
-- 学生ラウンジ「cross one」紹介
+- 学生ラウンジ「cross one」について
+- お問い合わせ
+
+### floor-map.html（フロアマップページ）
+- 各フロアの詳細情報（7F、6F、5F、3F）
+- インタラクティブなフロアマップ
+- モーダル表示による詳細情報
 
 ## 🛠️ 技術スタック
 
-- HTML5
-- CSS3（カスタムプロパティ、Flexbox、Grid）
-- JavaScript（Vanilla JS）
-- Google Fonts（Noto Sans JP、Poppins）
+### フロントエンド
+- **React 19.1.0** - UIライブラリ
+- **TypeScript** - 型安全な開発
+- **Vite** - 高速ビルドツール
+- **React Router** - クライアントサイドルーティング
+- **Tailwind CSS** - ユーティリティファーストCSS
+- **Remix Icon** - アイコンライブラリ
+
+### フォント
+- **Noto Sans JP** - 日本語フォント
 
 ## 📱 ブラウザ対応
 
@@ -71,3 +116,10 @@ crosslab-hp/
 
 © 2024 株式会社CROSS LAB. All rights reserved.
 
+## 🔄 更新履歴
+
+- 2025-01-10: Reactアプリベースのサイトにリニューアル
+  - 既存の静的HTMLサイトをReactアプリに統合
+  - Tailwind CSSを使用したモダンなデザインに更新
+  - レスポンシブ対応を強化
+  - お問い合わせフォーム機能を追加

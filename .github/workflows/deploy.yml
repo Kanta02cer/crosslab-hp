@@ -1,0 +1,72 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: project-5408430/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./project-5408430
+        run: npm ci
+
+      - name: Build React app
+        working-directory: ./project-5408430
+        run: |
+          # GitHub Pagesのベースパスを設定（リポジトリ名に応じて）
+          REPO_NAME="${{ github.repository }}"
+          if [[ "$REPO_NAME" == *"/"* ]]; then
+            REPO_NAME=$(echo "$REPO_NAME" | cut -d'/' -f2)
+          fi
+          # デフォルトはルートパス、必要に応じて /REPO_NAME/ に変更可能
+          BASE_PATH="/"
+          export BASE_PATH=$BASE_PATH
+          npm run build
+        env:
+          NODE_ENV: production
+
+      - name: Copy build assets
+        run: |
+          mkdir -p assets/build
+          cp -r project-5408430/out/assets/* assets/build/
+          # .nojekyllファイルを確実に配置
+          touch .nojekyll
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+

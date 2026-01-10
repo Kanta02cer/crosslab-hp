@@ -1,0 +1,13 @@
+# GitHub Pages設定
+# このファイルは、GitHub PagesがJekyllを使用しないように設定します
+include: []
+exclude:
+  - project-5408430
+  - README.md
+  - READDY_REQUEST_PROMPT.md
+  - READDY_REQUEST_PROMPT_FINAL.md
+  - EDITING_GUIDE.md
+  - .gitignore
+
+plugins: []
+
