@@ -25,6 +25,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
     <script type="module" crossorigin src="./assets/build/index-DsVK57r0.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/build/index-BUKK7iqT.css">
+    <script>
+      // GitHub PagesでReact RouterのBrowserRouterを使用する場合のフォールバック
+      // /floor-map.html にアクセスした場合、/floor-map にリダイレクト
+      if (window.location.pathname === '/floor-map.html' || window.location.pathname.endsWith('/floor-map.html')) {
+        window.history.replaceState(null, '', '/floor-map');
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

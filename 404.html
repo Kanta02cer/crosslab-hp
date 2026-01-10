@@ -23,11 +23,22 @@
     <link rel="stylesheet" crossorigin href="./assets/build/index-BUKK7iqT.css">
     <script>
       // GitHub PagesでReact RouterのBrowserRouterを使用する場合のフォールバック
-      // 現在のパスを保存してからReactアプリに遷移
+      // 存在しないパスにアクセスした場合、React Routerが処理するようにする
       var path = window.location.pathname;
       var search = window.location.search;
       var hash = window.location.hash;
-      if (!hash) {
+      
+      // .html拡張子を削除
+      if (path.endsWith('.html')) {
+        path = path.replace(/\.html$/, '');
+      }
+      
+      // パスを正規化（末尾のスラッシュを削除、ただしルートは除く）
+      if (path !== '/' && path.endsWith('/')) {
+        path = path.slice(0, -1);
+      }
+      
+      if (path !== window.location.pathname) {
         window.history.replaceState(null, '', path + search + hash);
       }
     </script>
