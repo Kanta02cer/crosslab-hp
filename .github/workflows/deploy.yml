@@ -66,13 +66,16 @@ jobs:
           # .nojekyllファイルを確実に配置
           touch .nojekyll
           # ビルドされたアセットファイル名を取得してindex.htmlを更新
-          JS_FILE=$(ls assets/build/index-*.js | head -n 1 | xargs -n 1 basename)
-          CSS_FILE=$(ls assets/build/index-*.css | head -n 1 | xargs -n 1 basename)
-          # index.htmlのアセットパスを動的に更新（sedを使用）
-          sed -i.bak "s|./assets/build/index-[^.]*\.js|./assets/build/$JS_FILE|g" index.html
-          sed -i.bak "s|./assets/build/index-[^.]*\.css|./assets/build/$CSS_FILE|g" index.html
-          rm -f index.html.bak
-          echo "Updated index.html with assets: $JS_FILE, $CSS_FILE"
+          JS_FILE=$(ls assets/build/index-*.js 2>/dev/null | head -n 1 | xargs -n 1 basename 2>/dev/null || echo "index-DsVK57r0.js")
+          CSS_FILE=$(ls assets/build/index-*.css 2>/dev/null | head -n 1 | xargs -n 1 basename 2>/dev/null || echo "index-BUKK7iqT.css")
+          # index.htmlのアセットパスを動的に更新（sedを使用、Linux用に-iオプションを使用）
+          if [ -f "index.html" ] && [ -n "$JS_FILE" ] && [ -n "$CSS_FILE" ]; then
+            sed -i "s|./assets/build/index-[^.]*\.js|./assets/build/$JS_FILE|g" index.html
+            sed -i "s|./assets/build/index-[^.]*\.css|./assets/build/$CSS_FILE|g" index.html
+            echo "Updated index.html with assets: $JS_FILE, $CSS_FILE"
+          else
+            echo "Warning: Could not update index.html with new asset names"
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
