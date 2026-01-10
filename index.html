@@ -78,11 +78,20 @@
     <link rel="stylesheet" crossorigin href="./assets/build/index-BUKK7iqT.css">
     <script>
       // React Routerが正しく動作するように、初期化を確認
-      // トップページ（/）の場合、確実にHomePageが表示されるようにする
-      if (window.location.pathname === '/' || window.location.pathname === '/index.html') {
-        // トップページとして動作することを確認
-        window.history.replaceState(null, '', '/');
-      }
+      // index.htmlがトップページとして確実に機能するようにする
+      (function() {
+        var path = window.location.pathname;
+        // index.htmlに直接アクセスした場合、ルートパスに正規化
+        if (path === '/index.html' || path.endsWith('/index.html')) {
+          var newPath = path.replace(/index\.html$/, '') || '/';
+          window.history.replaceState(null, '', newPath + window.location.search + window.location.hash);
+        }
+        // ルートパス（/）にアクセスした場合、確実にトップページとして機能
+        if (path === '/' || path === '') {
+          // React Routerが "/" ルートでHomePageを表示することを確認
+          // 追加の処理は不要（React Routerが処理）
+        }
+      })();
     </script>
   </head>
   <body>
