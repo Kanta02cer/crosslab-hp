@@ -36,14 +36,28 @@ jobs:
         working-directory: ./project-5408430
         run: npm ci
 
+      - name: Set base path
+        id: base_path
+        run: |
+          # GitHub Pagesのベースパスを設定
+          # リポジトリ名を含むパスを使用する場合: /crosslab-hp/
+          # カスタムドメインまたはルートデプロイの場合: /
+          REPO_NAME="${{ github.repository }}"
+          if [[ "$REPO_NAME" == *"/"* ]]; then
+            REPO_NAME=$(echo "$REPO_NAME" | cut -d'/' -f2)
+          fi
+          # リポジトリ名を含むパスを使用する場合はコメントアウトを解除
+          # BASE_PATH="/${REPO_NAME}/"
+          BASE_PATH="/"
+          echo "BASE_PATH=${BASE_PATH}" >> $GITHUB_OUTPUT
+          echo "Base path set to: ${BASE_PATH}"
+
       - name: Build React app
         working-directory: ./project-5408430
         run: npm run build
         env:
           NODE_ENV: production
-          # GitHub Pagesのベースパス（リポジトリ名が含まれる場合は /crosslab-hp/ に変更）
-          # カスタムドメインを使用する場合は "/" のまま
-          BASE_PATH: "/"
+          BASE_PATH: ${{ steps.base_path.outputs.BASE_PATH }}
 
       - name: Copy build assets
         run: |
