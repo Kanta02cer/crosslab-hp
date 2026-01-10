@@ -86,11 +86,6 @@
           var newPath = path.replace(/index\.html$/, '') || '/';
           window.history.replaceState(null, '', newPath + window.location.search + window.location.hash);
         }
-        // ルートパス（/）にアクセスした場合、確実にトップページとして機能
-        if (path === '/' || path === '') {
-          // React Routerが "/" ルートでHomePageを表示することを確認
-          // 追加の処理は不要（React Routerが処理）
-        }
       })();
     </script>
   </head>
